@@ -1,0 +1,21 @@
+{
+  "name": "dead-sector",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "check": "tsc -b --pretty false",
+    "postinstall": "bash scripts/postinstall.sh"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.2.7",
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.0.4"
+  }
+}

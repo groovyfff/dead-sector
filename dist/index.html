@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b0a" />
+    <meta name="description" content="DEAD SECTOR — an atmospheric browser survival game set inside an infected exclusion zone." />
+    <title>DEAD SECTOR</title>
+    <script type="module" crossorigin src="./assets/index-BmvBMdAv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-QIwz47YP.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#game-root">Skip to game</a>
+    <main id="game-root" aria-label="DEAD SECTOR">
+      <div id="game-canvas" aria-label="Game world"></div>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="weather-layer" aria-hidden="true"></div>
+      <section id="start-screen" class="screen screen--active" aria-labelledby="game-title" aria-hidden="false">
+        <div class="menu-grain"></div>
+        <div class="title-scene" aria-hidden="true">
+          <i class="pixel-grid"></i>
+          <i class="pixel-moon"></i>
+          <i class="pixel-cloud pixel-cloud--one"></i>
+          <i class="pixel-cloud pixel-cloud--two"></i>
+          <i class="pixel-tower"></i>
+          <i class="pixel-survivor"></i>
+          <i class="pixel-zombie pixel-zombie--one"></i>
+          <i class="pixel-zombie pixel-zombie--two"></i>
+        </div>
+        <div class="menu-card">
+          <div class="menu-layout">
+            <div class="menu-copy">
+              <p class="eyebrow">SECTOR 07 · QUARANTINE PERIMETER</p>
+              <h1 id="game-title">DEAD<br /><span>SECTOR</span></h1>
+              <p class="tagline">One weak signal. Six missing parts.<br />Everything outside is listening.</p>
+              <div class="menu-actions">
+                <button id="continue-button" class="button button--primary" type="button">Continue</button>
+                <button id="new-game-button" class="button" type="button">New game</button>
+                <button id="controls-button" class="button button--quiet" type="button">How to play</button>
+              </div>
+              <p class="menu-hint">ARROWS TO SELECT · ENTER TO CONFIRM</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="controls-screen" class="screen" aria-label="Controls" aria-hidden="true">
+        <div class="dialog-card">
+          <p class="eyebrow">FIELD MANUAL</p>
+          <h2>Controls</h2>
+          <div class="controls-grid">
+            <span><kbd>WASD</kbd><b>Move</b></span>
+            <span><kbd>LMB</kbd><b>Fire / strike</b></span>
+            <span><kbd>R</kbd><b>Reload</b></span>
+            <span><kbd>E</kbd><b>Interact</b></span>
+            <span><kbd>Q</kbd><b>Scanner pulse</b></span>
+            <span><kbd>Tab</kbd><b>Backpack</b></span>
+            <span><kbd>F</kbd><b>Flashlight</b></span>
+            <span><kbd>Shift</kbd><b>Sprint</b></span>
+          </div>
+          <p class="dialog-note">The pulse reveals loot, but its noise attracts the infected.</p>
+          <button id="controls-back" class="button button--primary" type="button">Return to briefing</button>
+        </div>
+      </section>
+
+      <section id="hud" class="hud" aria-label="Game interface" aria-hidden="true">
+        <div class="top-strip">
+          <div class="location-block"><small>SECTOR</small><strong id="location">OUTER PERIMETER</strong></div>
+          <div class="clock"><span id="weather-name">OVERCAST</span><strong id="clock">18:42</strong><span id="day">DAY 1</span></div>
+          <button id="pause-button" class="icon-button" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button>
+        </div>
+
+        <div class="objective-card">
+          <small><i></i> ACTIVE OBJECTIVE</small>
+          <strong id="objective-title">Power the relay</strong>
+          <div class="objective-progress"><i id="objective-fill"></i></div>
+          <span id="objective-copy">Signal parts: 0 / 6</span>
+        </div>
+
+        <div class="survival-panel">
+          <div class="stat stat--health"><span>HP</span><i><b id="health-bar"></b></i><strong id="health-value">100</strong></div>
+          <div class="stat"><span>FOOD</span><i><b id="hunger-bar"></b></i><strong id="hunger-value">86</strong></div>
+          <div class="stat"><span>WATER</span><i><b id="thirst-bar"></b></i><strong id="thirst-value">81</strong></div>
+          <div id="flashlight-meter" class="stat stat--flashlight" aria-label="Flashlight charge 100 percent"><span>LIGHT</span><i><b id="flashlight-bar"></b></i><strong id="flashlight-value">100</strong></div>
+          <div id="condition-status" class="status-row" aria-hidden="true"><span id="bleed-status"></span><span id="infection-status"></span></div>
+        </div>
+
+        <div class="weapon-panel">
+          <div class="weapon-name"><small>PRIMARY</small><strong id="weapon-name">PM-9 WOLF</strong></div>
+          <div class="ammo"><strong id="ammo-mag">12</strong><span>/</span><b id="ammo-reserve">36</b></div>
+          <div id="reload-progress" class="reload-progress"><i></i></div>
+        </div>
+
+        <div id="minimap" class="minimap" aria-label="Minimap"><canvas width="156" height="156"></canvas><span>N</span><div class="minimap-label">PROXIMITY SCAN</div><div class="minimap-key" aria-hidden="true"><b>HOSTILE</b><b>LOOT</b><b>SIGNAL</b></div></div>
+        <div id="effects" class="effects" aria-live="polite"></div>
+        <div id="interaction" class="interaction" aria-hidden="true"><kbd>E</kbd><span id="interaction-copy">Search</span></div>
+        <div id="toast-region" class="toasts" aria-live="polite"></div>
+      </section>
+
+      <section id="loot-panel" class="loot-panel" aria-label="Container inventory" aria-hidden="true">
+        <div class="loot-window">
+          <header>
+            <div><small>CONTAINER // CONTENTS</small><h2 id="loot-title">FIELD CACHE</h2></div>
+            <button id="loot-close" class="icon-button" type="button" aria-label="Close container"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+          </header>
+          <div id="loot-list" class="loot-list" role="list"></div>
+          <footer>
+            <span><kbd>E</kbd> CLOSE</span>
+            <button id="loot-take-all" class="button button--small button--primary" type="button">Take all</button>
+          </footer>
+        </div>
+      </section>
+
+      <section id="inventory" class="inventory-panel" aria-label="Inventory" aria-hidden="true">
+        <header>
+          <div><small>FIELD KIT</small><h2>BACKPACK <span id="bag-size">8 × 6</span></h2></div>
+          <button id="inventory-close" class="icon-button" type="button" aria-label="Close inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </header>
+        <div class="inventory-body">
+          <aside class="equipment">
+            <h3>EQUIPMENT</h3>
+            <button class="equip-slot" data-slot="weapon" type="button"><small>WEAPON</small><strong id="equip-weapon">PM-9</strong></button>
+            <button class="equip-slot" data-slot="armor" type="button"><small>ARMOR</small><strong id="equip-armor">EMPTY</strong></button>
+            <button class="equip-slot" data-slot="bag" type="button"><small>BACKPACK</small><strong id="equip-bag">FIELD PACK</strong></button>
+            <div class="carry"><span>WEIGHT</span><strong id="carry-weight">4.2 / 24 kg</strong></div>
+          </aside>
+          <div class="bag-wrap">
+            <div id="inventory-grid" class="inventory-grid" role="grid" aria-label="Backpack contents"></div>
+            <div class="inventory-hint"><kbd>R</kbd> rotate · <kbd>RMB</kbd> use · drag to move</div>
+          </div>
+          <aside class="item-details">
+            <small id="detail-rarity">COMMON</small>
+            <h3 id="detail-name">Select an item</h3>
+            <p id="detail-description">Description and stats will appear here.</p>
+            <div id="detail-stats" class="detail-stats"></div>
+            <div class="detail-actions">
+              <button id="item-use" class="button button--small button--primary" type="button">Use</button>
+              <button id="item-rotate" class="button button--small" type="button">Rotate</button>
+              <button id="item-drop" class="button button--small button--danger" type="button">Drop</button>
+            </div>
+            <div class="craft-card">
+              <small>FIELD CRAFTING</small>
+              <strong>Improvised bandage</strong>
+              <span>2× cloth · stops bleeding</span>
+              <button id="craft-bandage" class="button button--small" type="button">Craft</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen" aria-label="Pause" aria-hidden="true">
+        <div class="dialog-card dialog-card--small">
+          <p class="eyebrow">SIGNAL SUSPENDED</p><h2>Paused</h2>
+          <button id="resume-button" class="button button--primary" type="button">Resume</button>
+          <button id="save-quit-button" class="button" type="button">Save and quit</button>
+        </div>
+      </section>
+
+      <section id="game-over-screen" class="screen" aria-label="Raid over" aria-hidden="true">
+        <div class="dialog-card dialog-card--small"><p class="eyebrow">SIGNAL LOST</p><h2>You died</h2><p id="death-stats" class="dialog-note"></p><button id="retry-button" class="button button--primary" type="button">Play again</button></div>
+      </section>
+          <section id="ending-screen" class="screen" aria-label="Ending" aria-hidden="true">
+        <div class="dialog-card dialog-card--small" style="text-align:center;">
+          <p class="eyebrow">TRANSMISSION ENDED</p>
+          <h2 id="ending-title">THE SIGNAL ESCAPED</h2>
+          <p id="ending-desc" class="dialog-note" style="margin-bottom: 20px;">Sector 07 will not be forgotten.</p>
+          <p id="ending-stats" class="dialog-note" style="margin-bottom: 20px; color: var(--acid-bright);"></p>
+          <button id="ending-menu-button" class="button" type="button">Main Menu</button>
+          <button id="ending-new-button" class="button button--primary" type="button" style="margin-top: 10px;">New Run</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
