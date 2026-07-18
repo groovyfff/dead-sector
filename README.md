@@ -1,83 +1,94 @@
-# DEAD SECTOR
+<div align="center">
+  <img src="submissions/covers/dead-sector-landscape-1920x1080.png" alt="DEAD SECTOR cover" width="100%" />
 
-`DEAD SECTOR` is a standalone browser-based top-down survival shooter set inside an infected quarantine zone. Its pulse scanner briefly reveals nearby supplies, but the noise attracts the infected.
+  # DEAD SECTOR
 
-Проект является играбельным vertical slice, а не коллекцией экранов. Один рейд уже включает процедурное исследование, бой, survival-цикл, лут, транспорт, NPC и локальное сохранение.
+  **One weak signal. Six missing parts. Everything outside is listening.**
 
-## Запуск
+  [![Phaser](https://img.shields.io/badge/Phaser-3.90-211f2f?style=for-the-badge&logo=javascript)](https://phaser.io/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![CrazyGames Ready](https://img.shields.io/badge/CrazyGames-Submission_Ready-6842ff?style=for-the-badge)](submissions/README.md)
+</div>
+
+DEAD SECTOR is an atmospheric top-down survival shooter set inside a procedurally
+generated infected quarantine zone. Search abandoned buildings, manage scarce
+resources, fight six kinds of infected, repair a vehicle, and rebuild the relay
+before extraction becomes impossible.
+
+## Gameplay previews
+
+| Landscape | Portrait |
+| :---: | :---: |
+| [![Watch landscape gameplay](submissions/covers/dead-sector-landscape-1920x1080.png)](submissions/videos/dead-sector-gameplay-landscape-1920x1080.mp4) | [![Watch portrait gameplay](submissions/covers/dead-sector-portrait-800x1200.png)](submissions/videos/dead-sector-gameplay-portrait-1080x1620.mp4) |
+| [1920×1080 MP4](submissions/videos/dead-sector-gameplay-landscape-1920x1080.mp4) | [1080×1620 MP4](submissions/videos/dead-sector-gameplay-portrait-1080x1620.mp4) |
+
+## Highlights
+
+- Streaming deterministic world with roads, forests, buildings, rooms, and loot.
+- Six infected archetypes with hearing, pursuit, group alerts, and obstacle avoidance.
+- Shooting with recoil, fatigue spread, reloading, hit zones, and multiple weapons.
+- Grid-based 8×6 backpack with item rotation, stacking, crafting, and equipment.
+- Health, hunger, thirst, fatigue, bleeding, infection, weather, and day/night systems.
+- Pulse scanner that reveals supplies while broadcasting noise to nearby enemies.
+- Recruitable companion, repairable station wagon, relay objective, and extraction.
+- Autosave through local storage and an isolated CrazyGames HTML5 SDK v3 adapter.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| `WASD` / Arrow keys | Move |
+| `Shift` | Sprint |
+| Left mouse button | Aim and fire |
+| `R` | Reload |
+| `E` | Search, talk, interact, enter vehicle |
+| `Q` | Pulse scanner |
+| `F` | Flashlight |
+| `Tab` | Backpack |
+| `Esc` | Pause |
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production-сборка и сервер:
+Then open the URL printed by Vite. To build the current browser distribution:
 
 ```bash
-npm run build
-npm start
+npx vite build
+npm run preview
 ```
 
-Клиент работает самостоятельно как статическая HTML5/WebGL-сборка из `dist/`. Express нужен для health endpoint и таблицы результатов; SQLite-файл создаётся в `data/black-static.sqlite` при первом запуске сервера.
+## CrazyGames submission
 
-## Управление
+Everything needed for the Developer Portal is stored in [`submissions/`](submissions/README.md):
 
-- `WASD` / стрелки — движение.
-- `Shift` — бег; создаёт больше шума и расходует выносливость.
-- ЛКМ — огонь по курсору.
-- `R` — перезарядка.
-- `E` — обыск, разговор, ретранслятор, транспорт.
-- `Q` — импульсный сканер.
-- `F` — фонарь.
-- `Tab` — сеточный инвентарь.
-- `Esc` — пауза.
+- upload-ready HTML5 ZIP with `index.html` at its root;
+- landscape, portrait, and square cover art;
+- silent landscape and portrait gameplay previews;
+- copy-ready metadata, controls, QA checklist, and SHA-256 manifest.
 
-## Что реализовано
+<div align="center">
+  <img src="submissions/covers/dead-sector-square-800x800.png" alt="DEAD SECTOR square cover" width="31%" />
+  <img src="submissions/covers/dead-sector-portrait-800x1200.png" alt="DEAD SECTOR portrait cover" width="31%" />
+</div>
 
-- Детерминированные чанки 960×960 с динамической загрузкой 3×3 вокруг игрока.
-- Дороги, лес, кварталы, процедурные здания с проходимыми дверями, комнатами и контейнерами.
-- Шесть типов заражённых: медленный, бегун, громила, военный, заражённый спорами и мутант.
-- Слух, переход к источнику шума, групповое оповещение, преследование, обход через физическое скольжение вдоль препятствий.
-- Стрельба с отдачей, усталостным разбросом, магазином, перезарядкой и зонами попаданий: голова / корпус / конечности.
-- Сеточный рюкзак 8×6: размеры предметов, стеки, поворот, перенос, использование и выбрасывание.
-- Редкости Common–Legendary и контекстные таблицы лута.
-- Здоровье, голод, жажда, усталость, кровотечение и инфекция.
-- Полевой крафт бинта, медикаменты, еда и вода.
-- Напарник Мара: условие найма, следование и помощь в бою.
-- Универсал: поиск ключей, топлива и ремкомплекта, ремонт, посадка и управление.
-- Ретранслятор и завершённая цель рейда на шесть сигнальных модулей.
-- День/ночь, фонарь, дождь, туман, ветер, процедурные выстрелы, шаги и звуки заражённых.
-- Пул объектов для пуль, лута и заражённых; статические коллизии; выгрузка сущностей чанка.
-- Автосохранение каждые 15 секунд через `localStorage` с защитой `try/catch` для private/incognito-режима.
-- Express API и SQLite leaderboard (`/api/health`, `/api/runs`, `/api/leaderboard`).
-
-## Архитектура
+## Project structure
 
 ```text
 src/
-  game/
-    data/          предметы и таблицы лута
-    platform/      изолированный адаптер CrazyGames SDK v3
-    scenes/        BootScene и основной игровой цикл
-    systems/       инвентарь, звук, сохранения
-    world/         генерация и жизненный цикл чанков
-  ui/              DOM HUD и сеточный инвентарь
-server/            Express + встроенный node:sqlite
+  game/data/       Items and loot tables
+  game/platform/   CrazyGames SDK boundary
+  game/scenes/     Boot and gameplay loop
+  game/systems/    Inventory, audio, and saving
+  game/world/      Procedural world streaming
+  ui/              DOM HUD and inventory
+public/audio/      Local sound effects
+submissions/       Covers, gameplay videos, build, and portal metadata
 ```
 
-Игровой код ничего не знает о глобальном SDK платформы. `CrazyGamesBridge` безопасно работает без SDK и начинает вызывать `gameplayStart`, `gameplayStop` и `requestAd`, когда на странице присутствует CrazyGames SDK v3. Это позволяет тестировать standalone-сборку и не ломает игру при AdBlock или недоступном SDK.
-
-## Подготовка к CrazyGames
-
-- `index.html` находится в корне production-архива.
-- Vite использует относительный `base: './'`.
-- Нет внешних шрифтов, изображений, трекеров, логотипов или ссылок на другие платформы.
-- Вся графика оригинальная и процедурно рисуется при старте Phaser.
-- UI масштабируется через Phaser `RESIZE`, CSS breakpoints и safe-area inset.
-- Текущая production-сборка значительно меньше лимита первоначальной загрузки.
-- Для Full Launch добавьте официальный SDK v3 script до `/src/main.ts`; адаптер уже поддерживает его асинхронную инициализацию.
-- Рекламу следует запрашивать только на естественной паузе. Адаптер ставит игру на паузу и выключает звук до завершения/ошибки.
-
-## Следующие производственные этапы
-
-Vertical slice намеренно держит контент в коде и процедурной графике. Для коммерческого релиза нужны контентные итерации: полноценный набор биомов и POI, второй этаж/подвалы как отдельные слои, расширенное оружие и магазины, багажник и база с отдельным хранилищем, квестовая цепочка, баланс, onboarding, аналитика удержания и длительное playtesting. Архитектурные границы для этих систем уже выделены, но README не выдаёт их за завершённый контент.
+Asset attribution and third-party notices are documented in
+[`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

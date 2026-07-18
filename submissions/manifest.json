@@ -1,0 +1,37 @@
+{
+  "title": "DEAD SECTOR",
+  "prepared": "2026-07-19",
+  "platform": "CrazyGames",
+  "files": [
+    {
+      "path": "build/dead-sector-crazygames.zip",
+      "bytes": 388490,
+      "sha256": "244ef0dd3d016a24dddf3bc994bd4c62d0c6b2ecb22d4da604304b1a20beb42e"
+    },
+    {
+      "path": "covers/dead-sector-landscape-1920x1080.png",
+      "bytes": 3331139,
+      "sha256": "4684c6345737ed00c71a8962e220f35124f83b981bda49a832ef617e20e4ce5c"
+    },
+    {
+      "path": "covers/dead-sector-portrait-800x1200.png",
+      "bytes": 1749098,
+      "sha256": "bf81beb5505b18df26fa394cd924dfde4aeb1bcc6491561ac7fcaea2a180ce3b"
+    },
+    {
+      "path": "covers/dead-sector-square-800x800.png",
+      "bytes": 1161962,
+      "sha256": "937408726e5cfa4b62bd868789f3acf69e3eb8f4d56104d46a334d70cafeaf28"
+    },
+    {
+      "path": "videos/dead-sector-gameplay-landscape-1920x1080.mp4",
+      "bytes": 5032530,
+      "sha256": "f0edea0a4ebef16064902dd9531d22b03667d01a5dbeebc7c66ee73cbeb964e8"
+    },
+    {
+      "path": "videos/dead-sector-gameplay-portrait-1080x1620.mp4",
+      "bytes": 3863166,
+      "sha256": "2fbf992bdbe3290ae793c699d167461080a803dc8320478e584c07bdfa5047f3"
+    }
+  ]
+}
